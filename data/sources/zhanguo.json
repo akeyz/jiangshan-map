@@ -21,11 +21,15 @@
   "milestone:zhanguo:-296": [{ "w": "shiji", "loc": "卷43 赵世家 惠文王三年灭中山", "url": "https://zh.wikisource.org/wiki/史記/卷043" }, { "w": "zztj", "loc": "卷4 周纪四 赧王十九年 赵灭中山", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷004" }],
   "milestone:zhanguo:-300": [{ "w": "shiji", "loc": "卷110 匈奴列传 秦开破东胡 置五郡", "url": "https://zh.wikisource.org/wiki/史記/卷110", "note": "原书未系年" }],
   "milestone:zhanguo:-307": [{ "w": "shiji", "loc": "卷43 赵世家 十九年 胡服骑射 二十六年 云中九原", "url": "https://zh.wikisource.org/wiki/史記/卷043" }, { "w": "shiji", "loc": "卷110 匈奴列传 北破林胡楼烦", "url": "https://zh.wikisource.org/wiki/史記/卷110" }],
+  "milestone:zhanguo:-312": [{ "w": "shiji", "loc": "卷46 田敬仲完世家", "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7046", "note": "稷下学士复盛系于齐宣王时期，非具体单一年份" }],
   "milestone:zhanguo:-316": [{ "w": "shiji", "loc": "卷5 秦本纪 九年 司马错伐蜀灭之", "url": "https://zh.wikisource.org/wiki/史記/卷005" }, { "w": "shiji", "loc": "卷40 楚世家 丹阳之战 取汉中", "url": "https://zh.wikisource.org/wiki/史記/卷040" }, { "w": "shiji", "loc": "卷70 张仪列传 定蜀 取丹阳汉中", "url": "https://zh.wikisource.org/wiki/史記/卷070" }],
   "milestone:zhanguo:-330": [{ "w": "shiji", "loc": "卷5 秦本纪 惠文君八年 魏纳河西地 十年 魏纳上郡十五县", "url": "https://zh.wikisource.org/wiki/史記/卷005" }, { "w": "zztj", "loc": "卷2 周纪二 显王三十九年 魏入少梁河西地于秦", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷002" }],
   "milestone:zhanguo:-341": [{ "w": "shiji", "loc": "卷65 孙子吴起列传 马陵之战", "url": "https://zh.wikisource.org/wiki/史記/卷065" }, { "w": "shiji", "loc": "卷68 商君列传 孝公二十二年 卫鞅击魏虏公子卬", "url": "https://zh.wikisource.org/wiki/史記/卷068" }],
   "milestone:zhanguo:-364": [{ "w": "shiji", "loc": "卷29 河渠书 荥阳下引河东南为鸿沟；卷44 魏世家", "url": "https://zh.wikisource.org/wiki/史記/卷029" }],
   "milestone:zhanguo:-375": [{ "w": "shiji", "loc": "卷45 韩世家 韩哀侯灭郑 徙都郑", "url": "https://zh.wikisource.org/wiki/史記/卷045" }, { "w": "shiji", "loc": "卷39 晋世家 静公二年 灭晋 三分其地", "url": "https://zh.wikisource.org/wiki/史記/卷039" }],
   "milestone:zhanguo:-400": [{ "w": "shiji", "loc": "卷44 魏世家 文侯二十五年 李悝、吴起", "url": "https://zh.wikisource.org/wiki/史記/卷044", "note": "原书未系年" }, { "w": "hanshu", "loc": "卷24上 食货志上 李悝为魏文侯作尽地力之教", "url": "https://zh.wikisource.org/wiki/漢書/卷024上", "note": "原书未系年" }],
-  "milestone:zhanguo:-403": [{ "w": "zztj", "loc": "卷1 周纪一 威烈王二十三年 初命晋大夫魏斯赵籍韩虔为诸侯", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷001" }]
+  "milestone:zhanguo:-403": [{ "w": "zztj", "loc": "卷1 周纪一 威烈王二十三年 初命晋大夫魏斯赵籍韩虔为诸侯", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷001" }],
+  "milestone:zhanguo:-453": [{ "w": "shiji", "loc": "卷4 周本纪", "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7004", "note": "周本纪系三晋灭智伯于定王十六年，即前453" }],
+  "milestone:zhanguo:-473": [{ "w": "shiji", "loc": "卷41 越王勾践世家", "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7041", "note": "灭吴后周元王赐胙命伯，通行纪年前473" }],
+  "milestone:zhanguo:-475": [{ "w": "shiji", "loc": "卷15 六国年表", "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7015", "note": "史记六国年表起元王元年（表标前476），教材通行取前475" }]
 }

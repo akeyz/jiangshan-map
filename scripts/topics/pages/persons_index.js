@@ -13,34 +13,22 @@ const {
 
 const PERSON_ERA_BUCKETS = [
   {
+    id: 'sec-era-xianqin',
+    tableId: 'tbl-persons-xianqin',
+    title: '二、先秦时期（夏商西周·春秋战国）',
+    dynastyKeys: ['shiqian', 'xia', 'shang', 'xizhou', 'chunqiu', 'zhanguo'],
+  },
+  {
     id: 'sec-era-qinhan',
     tableId: 'tbl-persons-qinhan',
-    title: '二、先秦秦汉',
-    dynastyKeys: ['zhanguo', 'qin', 'xihan', 'donghan'],
+    title: '三、秦汉时期',
+    dynastyKeys: ['qin', 'xihan', 'donghan'],
   },
   {
     id: 'sec-era-weijin',
     tableId: 'tbl-persons-weijin',
-    title: '三、魏晋南北朝',
+    title: '四、三国两晋南北朝时期',
     dynastyKeys: ['sanguo', 'xijin', 'dongjin', 'nanbei'],
-  },
-  {
-    id: 'sec-era-suitang',
-    tableId: 'tbl-persons-suitang',
-    title: '四、隋唐五代',
-    dynastyKeys: ['sui', 'tang', 'wudai'],
-  },
-  {
-    id: 'sec-era-songyuan',
-    tableId: 'tbl-persons-songyuan',
-    title: '五、宋元',
-    dynastyKeys: ['beisong', 'nansong', 'yuan'],
-  },
-  {
-    id: 'sec-era-mingqing',
-    tableId: 'tbl-persons-mingqing',
-    title: '六、明清近现代',
-    dynastyKeys: ['ming', 'qing', 'roc', 'prc'],
   },
 ];
 
@@ -167,15 +155,16 @@ function buildPersonsIndexPage({
             </tr>`);
   }
 
+  const nonEmptySections = eraSections.filter((sec) => sec.rows.length > 0);
   const tocItems = [
-    { id: 'sec-curated', label: '一、精修行迹与国器' },
-    ...eraSections.map((sec) => ({ id: sec.id, label: sec.title })),
+    { id: 'sec-curated', label: '一、精修行迹' },
+    ...nonEmptySections.map((sec) => ({ id: sec.id, label: sec.title })),
   ];
-  const allTableIds = ['tbl-persons-curated', ...eraSections.map((sec) => sec.tableId)];
+  const allTableIds = ['tbl-persons-curated', ...nonEmptySections.map((sec) => sec.tableId)];
   const filterKey = allTableIds.join(',');
   const shellClass = hasTocSidebar(tocItems) ? 'page-shell has-toc' : 'page-shell';
 
-  const eraSectionsHtml = eraSections
+  const eraSectionsHtml = nonEmptySections
     .map(
       (sec) => `      <section id="${escHtml(sec.id)}" class="section-card">
         <h2>${escHtml(sec.title)}</h2>
@@ -184,8 +173,8 @@ ${renderPersonTable(sec.tableId, sec.rows.join('\n'))}
     )
     .join('\n\n');
 
-  const pageTitle = `历代人物志与国器流转总录（收录 ${totalDirectoryCount} 位历史人物） | 江山时序`;
-  const pageDesc = `江山时序点人溯事历史人物志总录：汇总 ${curatedItems.length} 篇精修行迹与国器流转、${standardMonographs.length} 篇核心历史人物独立时空图志，以及其余 ${directoryOnlyPersons.length} 位编年历史人物轨迹直达索引（共 ${totalDirectoryCount} 位）。`;
+  const pageTitle = `七上人物志总录（收录 ${totalDirectoryCount} 位历史人物） | 江山时序`;
+  const pageDesc = `江山时序点人溯事历史人物志总录：汇总 ${curatedItems.length} 篇精修行迹、${standardMonographs.length} 篇核心历史人物独立时空图志，以及其余 ${directoryOnlyPersons.length} 位编年历史人物轨迹直达索引（共 ${totalDirectoryCount} 位）。`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -193,7 +182,7 @@ ${renderPersonTable(sec.tableId, sec.rows.join('\n'))}
     name: pageTitle,
     description: pageDesc,
     url: canonicalUrl,
-    inLanguage: ['zh-CN', 'en'],
+    inLanguage: 'zh-CN',
     isPartOf: {
       '@type': 'WebSite',
       name: '江山时序 · 中国历史地图',

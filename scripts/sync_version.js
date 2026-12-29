@@ -67,7 +67,6 @@ const LAZY_ATTR_ASSETS = [
 
 // Lazy bundles that index.html also preloads from an inline script (single-quoted URL).
 const PRELOADED_LAZY_ASSETS = [
-  'js/i18n_dict.js',
   'js/atlas_person.js',
   'js/atlas_genealogy.js',
   'js/atlas_api.js',

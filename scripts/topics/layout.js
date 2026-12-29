@@ -129,13 +129,7 @@ function renderTopHeader({ activeNav = '', lang = 'zh', mapBase = '../', langSwi
       renderLocaleOptionItem('en', 'English', { selected: true })
     );
   } else {
-    popoverItems.push(
-      renderLocaleOptionItem('zh', '简体中文', { selected: true }),
-      renderLocaleOptionItem('zh-tw', '繁體中文')
-    );
-    if (langSwitchHref) {
-      popoverItems.push(renderLocaleOptionItem('en', 'English', { href: langSwitchHref, htmlLang: 'en' }));
-    }
+    popoverItems.push(renderLocaleOptionItem('zh', '简体中文', { selected: true }));
   }
 
   return `  <header class="top-bar">
@@ -143,7 +137,7 @@ function renderTopHeader({ activeNav = '', lang = 'zh', mapBase = '../', langSwi
 ${brandHtml}
 ${navHtml}
       <div class="top-actions no-hant">
-        <button id="act-topic-locale" class="top-action-btn locale-menu-btn" type="button" aria-expanded="false" aria-controls="topic-locale-popover" aria-haspopup="menu" title="${escHtml(localeTitle)}" aria-label="${escHtml(localeTitle)}">
+        <button id="act-topic-locale" hidden style="display:none" class="top-action-btn locale-menu-btn" type="button" aria-expanded="false" aria-controls="topic-locale-popover" aria-haspopup="menu" title="简体中文" aria-label="简体中文">
           ${LOCALE_BTN_SVG}
         </button>
         <a class="top-action-btn github-star-btn" href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener noreferrer" title="${escHtml(ghTitle)}" aria-label="Star on GitHub">

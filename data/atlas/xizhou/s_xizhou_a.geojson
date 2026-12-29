@@ -1,0 +1,314 @@
+{
+  "type": "FeatureCollection",
+  "license": "Approximate historical boundaries for illustration, not surveyed borders. When reusing, credit Jiangshan Atlas (https://github.com/DeanChensj/jiangshan-map) and the sources in data/atlas/README.md. Prefecture-level (郡/州/府) boundaries derive from CHGIS V6 and the Hartwell China Historical GIS: academic, non-commercial use only; do not redistribute; not licensed under GPL-3.0.",
+  "snapshot": {
+    "caption": "西周主要封国与王畿方位示意（镐京、成周两大王畿）",
+    "note": "本图色块由都城与封国治所种子位置计算势力范围（Voronoi 示意分配），只用于理解周王畿与齐鲁燕晋宋等诸侯国的相对位置，不是历史疆界。秦邑仅为附庸小点，平王东迁后秦始列为诸侯。",
+    "polities": [
+      "周",
+      "齐",
+      "鲁",
+      "燕",
+      "晋",
+      "卫",
+      "宋",
+      "陈",
+      "蔡",
+      "曹"
+    ],
+    "prefectures": [],
+    "regions": []
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "周",
+      "properties": {
+        "title": "周",
+        "role": "main",
+        "tint": "#9b5d45",
+        "anchor": [110.8, 34.5]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [108.4, 33.68],
+              [108.78, 35.15],
+              [108.78, 37.05],
+              [108.21, 37.95],
+              [106.07, 36.59],
+              [105.08, 34.77],
+              [105.3, 34.33],
+              [108.4, 33.68]
+            ]
+          ],
+          [
+            [
+              [110.85, 34.31],
+              [110.8, 34.61],
+              [108.78, 37.05],
+              [108.78, 35.15],
+              [109.17, 33.39],
+              [110.85, 34.31]
+            ]
+          ],
+          [
+            [
+              [112.77, 33.49],
+              [112.57, 35.4],
+              [110.8, 34.61],
+              [110.85, 34.31],
+              [112.04, 33.13],
+              [112.77, 33.49]
+            ]
+          ],
+          [
+            [
+              [114.1, 34.54],
+              [112.96, 35.68],
+              [112.57, 35.4],
+              [112.77, 33.49],
+              [112.99, 33.56],
+              [113.85, 34.17],
+              [114.1, 34.54]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "齐",
+      "properties": {
+        "title": "齐",
+        "role": "rival",
+        "tint": "#4d7b60",
+        "anchor": [118.4, 36.85]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [119.99, 38.97],
+              [119.73, 39.29],
+              [119.5, 39.34],
+              [115.78, 37.66],
+              [119.42, 34.87],
+              [120.39, 36.21],
+              [119.99, 38.97]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "鲁",
+      "properties": {
+        "title": "鲁",
+        "role": "rival",
+        "tint": "#5b7fa6",
+        "anchor": [117, 35.65]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [119.42, 34.87],
+              [115.78, 37.66],
+              [115.57, 37.63],
+              [115.58, 36.62],
+              [116.56, 34.83],
+              [118.69, 33.16],
+              [119.2, 33.62],
+              [119.42, 34.87]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "燕",
+      "properties": {
+        "title": "燕",
+        "role": "rival",
+        "tint": "#6c8c74",
+        "anchor": [116.4, 39.75]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [117.78, 41.41],
+              [115.88, 41.28],
+              [112, 39.92],
+              [111.79, 39.52],
+              [113.22, 38.43],
+              [115.57, 37.63],
+              [115.78, 37.66],
+              [119.5, 39.34],
+              [117.78, 41.41]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "晋",
+      "properties": {
+        "title": "晋",
+        "role": "rival",
+        "tint": "#a8664a",
+        "anchor": [111.6, 35.75]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [108.21, 37.95],
+              [108.78, 37.05],
+              [110.8, 34.61],
+              [112.57, 35.4],
+              [112.96, 35.68],
+              [113.22, 38.43],
+              [111.79, 39.52],
+              [108.64, 38.65],
+              [108.21, 37.95]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "卫",
+      "properties": {
+        "title": "卫",
+        "role": "rival",
+        "tint": "#8a7f5c",
+        "anchor": [114.35, 35.6]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [112.96, 35.68],
+              [114.1, 34.54],
+              [114.52, 34.65],
+              [115.58, 36.62],
+              [115.57, 37.63],
+              [113.22, 38.43],
+              [112.96, 35.68]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "宋",
+      "properties": {
+        "title": "宋",
+        "role": "rival",
+        "tint": "#b57d45",
+        "anchor": [115.65, 34.4]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [118.69, 33.16],
+              [116.56, 34.83],
+              [114.52, 34.65],
+              [118.01, 31.97],
+              [118.69, 33.16]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "陈",
+      "properties": {
+        "title": "陈",
+        "role": "rival",
+        "tint": "#7f9474",
+        "anchor": [114.88, 33.75]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [118.01, 31.97],
+              [114.52, 34.65],
+              [114.1, 34.54],
+              [113.85, 34.17],
+              [116.76, 31.47],
+              [117.03, 31.28],
+              [117.92, 31.7],
+              [118.01, 31.97]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "蔡",
+      "properties": {
+        "title": "蔡",
+        "role": "rival",
+        "tint": "#6d8b88",
+        "anchor": [114.25, 33.25]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [116.76, 31.47],
+              [113.85, 34.17],
+              [112.99, 33.56],
+              [116.76, 31.47]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "曹",
+      "properties": {
+        "title": "曹",
+        "role": "rival",
+        "tint": "#9e8b6e",
+        "anchor": [115.55, 35.05]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [116.56, 34.83],
+              [115.58, 36.62],
+              [114.52, 34.65],
+              [116.56, 34.83]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -87,11 +87,11 @@ function buildDynastyPage({
   const canonicalUrl = `${BASE_URL}/topics/${d.key}.html`;
   const mapQuery = `?year=${focusY}`;
 
-  const pageTitle = `${d.title}历史地图（${spanZh} · ${titleEn}）· 疆域演变与编年大事 | 江山时序`;
-  const spanFullZh =
+  const pageTitle = `${d.title}历史地图（${spanZh}）· 七上历史专题图志`;
+  const spanFullZh = d.spanLabel || (
     d.key === 'prc'
       ? `${fmtYearZh(d.fromYear)}至今`
-      : `${fmtYearZh(d.fromYear)}至${fmtYearZh(d.toYear)}`;
+      : `${fmtYearZh(d.fromYear)}至${fmtYearZh(d.toYear)}`);
   // A table of "ancient name → modern name" says nothing where the names are the same, so once
   // most rows are identical (20th century) only the renamed places are listed.
   const allSettlements = d.settlements || [];
@@ -218,7 +218,7 @@ function buildDynastyPage({
         : '';
       const citeHtml = formatSourceCitationsHtml(`milestone:${mk}`, sourcesBundle);
       return `            <tr${enPair[0] ? ` data-search="${escHtml(enPair[0])}"` : ''}>
-              <td><a href="${escHtml(mUrl)}"><strong>${fmtYearShortZh(m.year)}年</strong></a><br/><small>${escHtml(eraLabel)}</small></td>
+              <td><a href="${escHtml(mUrl)}"><strong>${m.yearLabel ? escHtml(m.yearLabel) : escHtml(fmtYearShortZh(m.year) + '年')}</strong></a><br/><small>${escHtml(eraLabel)}</small></td>
               <td><strong>${escHtml(m.headline)}</strong>${storyBadgeHtml}${m.note ? `<div class="event-note">${escHtml(m.note)}</div>` : ''}${citeHtml}</td>
             </tr>`;
     })

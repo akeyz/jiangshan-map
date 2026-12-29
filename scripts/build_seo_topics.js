@@ -509,7 +509,6 @@ function generateAllOutputs() {
     assetHashes,
   };
   const aboutZhPage = buildAboutPage({ ...aboutArgs, lang: 'zh' });
-  const aboutEnPage = buildAboutPage({ ...aboutArgs, lang: 'en' });
 
   const allTopicPages = [
     ...dynPages,
@@ -522,7 +521,6 @@ function generateAllOutputs() {
     placesIndexPage,
     indexPage,
     aboutZhPage,
-    aboutEnPage,
   ];
   const sitemapRes = computeSitemapXml(
     dynMeta,
@@ -585,7 +583,7 @@ function runCheck(outputs) {
 
   const { counts } = outputs;
   const totalPages =
-    counts.dyn + counts.story + counts.journey + counts.featured + counts.person + counts.place + 5;
+    counts.dyn + counts.story + counts.journey + counts.featured + counts.person + counts.place + 4;
   console.log(
     `✓ Verified ${totalPages} generated topic pages; tracked sitemap.xml and index.html are up to date`
   );
@@ -618,7 +616,7 @@ function runWrite(outputs, { htmlOnly = false } = {}) {
     ? '(HTML-only deploy build)'
     : `and index.html (${counts.sitemapUrls} static URLs added to sitemap.xml)`;
   console.log(
-    `✓ Generated ${counts.dyn} dynasty pages, ${counts.story} storyline pages, ${counts.journey} journey pages, ${counts.featured} featured pages, ${counts.person} person/relic pages, ${counts.place} place pages, persons.html, places.html, about.html, about-en.html, ${syncSuffix}`
+    `✓ Generated ${counts.dyn} dynasty pages, ${counts.story} storyline pages, ${counts.journey} journey pages, ${counts.featured} featured pages, ${counts.person} person/relic pages, ${counts.place} place pages, persons.html, places.html, about.html, ${syncSuffix}`
   );
   return 0;
 }

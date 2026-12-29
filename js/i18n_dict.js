@@ -82,6 +82,36 @@ window.EN_LOCALE = {
     "now_prov": "Today: "
   },
   "dynasties": {
+    "shiqian": {
+      "name": "Prehistoric China",
+      "short": "Prehistory",
+      "capital": "Major archaeological sites",
+      "desc": "From Yuanmou Man (~1.7 Ma) and Peking Man (~700–200 ka) to Hemudu (~7 ka), Banpo (~6 ka), Liangzhu (5300–4300 BP), and Taosi (4300–4000 BP), plus the legends of the Yan–Huang alliance and Yao–Shun–Yu abdication."
+    },
+    "xia": {
+      "name": "Xia (trad. c. 2070–1600 BCE)",
+      "short": "Xia",
+      "capital": "Yangcheng (trad.); Erlitou culture",
+      "desc": "Traditionally China's first dynasty, founded by Yu around 2070 BCE. Hereditary succession replaced abdication under Qi. Erlitou culture in western Henan provides key archaeological evidence of early state formation."
+    },
+    "shang": {
+      "name": "Shang (trad. c. 1600–1046 BCE)",
+      "short": "Shang",
+      "capital": "Bo (trad.); Yin (Anyang, after Pangeng)",
+      "desc": "Founded by Tang of Shang around 1600 BCE. After Pangeng moved the capital to Yin (Anyang), late Shang developed mature oracle-bone writing and sophisticated bronze casting (Houmuwu Ding). Sanxingdui flourished contemporaneously in Sichuan."
+    },
+    "xizhou": {
+      "name": "Western Zhou (1046–771 BCE)",
+      "short": "W. Zhou",
+      "capital": "Fenghao (Haojing) & Luoyi (Chengzhou)",
+      "desc": "King Wu defeated the Shang at Muye in 1046 BCE. The enfeoffment system (fengjian) granted land to kin and merit allies. The Gonghe regency began in 841 BCE, China's first precisely dated year; Quanrong sacked Haojing in 771 BCE."
+    },
+    "chunqiu": {
+      "name": "Spring and Autumn (770–476 BCE)",
+      "short": "Spring-Autumn",
+      "capital": "Luoyi (royal domain); state capitals",
+      "desc": "King Ping moved east to Luoyi in 770 BCE as royal authority waned. Hegemons such as Duke Huan of Qi and Duke Wen of Jin rose; iron tools and ox-drawn ploughs spread, and Confucius founded private teaching of the Analects tradition."
+    },
     "zhanguo": {
       "name": "Warring States",
       "short": "Warring States",

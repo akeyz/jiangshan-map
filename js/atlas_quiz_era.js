@@ -10,16 +10,15 @@
   let HistoricalAtlasController = null;
   let escHtml = null;
 
-  const ERA_MIN_YEAR = -403;
-  const ERA_MAX_YEAR = 1949;
+  const ERA_MIN_YEAR = -2070;
+  const ERA_MAX_YEAR = 589;
   const ERA_HINT_PENALTY = 5;
   const ERA_ROUND_MAX = 20;
-  const ERA_DEFAULT_GUESS = 600;
+  const ERA_DEFAULT_GUESS = -500;
   const ERA_RULER_MIN_SPAN = 1 / 12;
   const ERA_RULER_HOLD_ZOOM_DELAY_MS = 350;
   const ERA_BOUNDARY_TICKS = [
-    -403, -221, -202, 25, 220, 280, 317, 420, 581, 618, 907, 960, 1127, 1279, 1368, 1644, 1912,
-    1949,
+    -2070, -1600, -1046, -770, -475, -221, -202, 25, 220, 280, 317, 420, 589,
   ];
   const ERA_BLIND_PALETTE_RGB = [
     [193, 99, 76],
@@ -51,12 +50,14 @@
   // Five chronological buckets spanning all 17 pre-PRC dynasties so every 5-round
   // game covers the full 2,400-year historical arc without repeating a dynasty.
   const ERA_BUCKETS = [
-    ['zhanguo', 'qin', 'xihan', 'donghan'],
-    ['sanguo', 'xijin', 'dongjin', 'nanbei'],
-    ['sui', 'tang', 'wudai'],
-    ['beisong', 'nansong', 'yuan'],
-    ['ming', 'qing', 'roc'],
+    ['xia', 'shang'],
+    ['xizhou', 'chunqiu'],
+    ['zhanguo', 'qin'],
+    ['xihan', 'donghan', 'sanguo'],
+    ['xijin', 'dongjin', 'nanbei'],
   ];
+  const ERA_EXCLUDED_DYN_KEYS = new Set(['shiqian', 'prc']);
+  const isEraRulerDynasty = (d) => Boolean(d && d.key && !ERA_EXCLUDED_DYN_KEYS.has(d.key));
 
   // Compact tick labels for narrow mobile screens (<= 640px) across all 17 bands.
   const MOBILE_BAND_LABELS = {
@@ -140,6 +141,10 @@
   };
 
   const ROUND_DYN_ZH_TOKENS = {
+    xia: ['夏朝', '夏代'],
+    shang: ['商朝', '商代', '殷商'],
+    xizhou: ['西周'],
+    chunqiu: ['春秋'],
     zhanguo: ['战国'],
     qin: ['秦朝'],
     xihan: ['西汉', '新莽'],
@@ -260,7 +265,7 @@
 
       const dynMap = new Map();
       for (const d of this.dynasties || []) {
-        if (d && d.key && d.key !== 'prc') dynMap.set(d.key, d);
+        if (isEraRulerDynasty(d)) dynMap.set(d.key, d);
       }
 
       const buildItem = (dynasty, forcedPhaseIdx = -1) => {
@@ -421,7 +426,7 @@
       const vw =
         typeof window !== 'undefined' && window.innerWidth > 0 ? window.innerWidth : 1280;
       const minW = minWeightOverride || (vw <= 640 ? 120 : vw <= 900 ? 96 : 84);
-      const prePrc = (this.dynasties || []).filter((d) => d && d.key !== 'prc');
+      const prePrc = (this.dynasties || []).filter((d) => isEraRulerDynasty(d));
       const totalWeight = prePrc.reduce(
         (sum, d) => sum + Math.max(minW, (d.toYear || 0) - (d.fromYear || 0)),
         0
@@ -477,7 +482,7 @@
 
     _eraDynastyAtYear(year) {
       const y = Math.max(ERA_MIN_YEAR, Math.min(ERA_MAX_YEAR, Math.round(Number(year) || 0)));
-      const prePrc = (this.dynasties || []).filter((d) => d && d.key !== 'prc');
+      const prePrc = (this.dynasties || []).filter((d) => isEraRulerDynasty(d));
       for (let i = prePrc.length - 1; i >= 0; i--) {
         if (y >= prePrc[i].fromYear) return prePrc[i];
       }

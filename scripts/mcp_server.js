@@ -33,8 +33,8 @@ function createMcpRuntime() {
     localStorage: { getItem: () => null, setItem: () => {} },
     history: { replaceState: () => {} },
     location: {
-      origin: 'https://deanchen.me',
-      pathname: '/jiangshan-map/',
+      origin: 'http://localhost:8000',
+      pathname: '/',
       search: '',
       hash: '',
     },
@@ -73,7 +73,7 @@ function createMcpRuntime() {
     corridors: sandbox.CORRIDOR_DATA || [],
     snapshots: sandbox.ATLAS_SNAPSHOTS || {},
     locale: 'zh',
-    year: -403,
+    year: dynasties[0].focusYear,
     dynastyIdx: 0,
     minYear: dynasties[0].fromYear,
     maxYear: dynasties[dynasties.length - 1].toYear,
@@ -91,6 +91,7 @@ function createMcpRuntime() {
   });
   ctrl._setEnglishLocale(sandbox.EN_LOCALE || { dict: {} });
   ctrl._hydrateSnapshots();
+  ctrl._initTimelineBands();
   return { ctrl, sandbox };
 }
 
@@ -98,14 +99,14 @@ const MCP_TOOLS = [
   {
     name: 'inspect_place',
     description:
-      'Query the historical and administrative context of a Chinese city, poem landmark, strategic pass, battlefield, or multi-stop route on the Jiangshan Historical Atlas (403 BCE – 2026 CE). Returns the reigning monarch/era, controlling regime (polity), macro-region (dao/lu/province), prefecture (jun/zhou/fu), modern province/city, 2,400-year city/pass lore, and a shareable deep-link URL.',
+      'Query the historical and administrative context of a Chinese city, poem landmark, strategic pass, battlefield, or multi-stop route on the Grade 7 Volume 1 study atlas (Prehistory to Northern & Southern Dynasties, 589 CE, Simplified Chinese only). Returns the era/monarch label, regime, regions, nearest city/site remarks, and a local deep-link URL.',
     inputSchema: {
       type: 'object',
       properties: {
         year: {
           type: ['integer', 'string'],
           description:
-            'Historical year (-403 to 2026, negative for BCE, no year 0) or comma-separated years for multi-year trajectories (e.g. "1079,1080,1094,1097").',
+            'Timeline year (no year 0). For 夏商西周春秋战国秦汉魏晋南北朝 use real BCE/CE years (-2070 to 589). Prehistory 史前 uses internal anchors (-9800 to -2300) and displays 距今 labels automatically.',
         },
         place: {
           type: 'string',
@@ -114,8 +115,8 @@ const MCP_TOOLS = [
         },
         lang: {
           type: 'string',
-          enum: ['zh', 'zh-tw', 'en'],
-          description: 'Response and deep-link UI language (default: "zh").',
+          enum: ['zh'],
+          description: 'Only zh (Simplified Chinese) is supported on this branch.',
         },
       },
       required: ['year', 'place'],
@@ -124,14 +125,14 @@ const MCP_TOOLS = [
   {
     name: 'inspect_person',
     description:
-      'Query the spatio-temporal life & poetry chronicle (点人溯事) of 190+ Chinese historical figures or reigning monarchs (searchable by temple/era title or personal name), 8 two-camp event storylines (点事溯局: anshi, jingkang, qintongyi, chuhan, changzheng, taiping, jingnan, chibi), 2 curated relics (yuxi, qingming), or compare 2–4 figures for shared encounters & parallel lives (同途相逢 / 时空平行对照). Returns biographical summary, chronological geocoded stops, shared encounter events, and a shareable deep-link URL.',
+      'Query Chinese historical figure chronicles (点人溯事, e.g. 孔子, 老子, 商鞅, 秦始皇, 张骞, 汉武帝, 曹操, 北魏孝文帝) and 3 storyline sandtables (?event= 沙盘点事溯局: qintongyi 秦灭六国, chuhan 楚汉之争, chibi 赤壁之战) in Grade 7 Volume 1 scope (Chinese only).',
     inputSchema: {
       type: 'object',
       properties: {
         person: {
           type: 'string',
           description:
-            'Single figure/monarch (temple title or personal name, e.g. "sushi", "苏轼", "李世民", "赵匡胤"), event storyline key ("anshi", "jingkang", "qintongyi", "chuhan", "changzheng", "taiping", "jingnan", "chibi"), relic ("yuxi", "qingming"), or comma-separated 2–4 figures (e.g. "libai,dufu", "libai,dufu,gaoshi", "caocao,liubei,sunquan", "zhugeliang,simayi") in Chinese, English, or Pinyin.',
+            'Single figure/monarch (temple title or personal name, e.g. "kongzi", "孔子", "商鞅", "张骞", "曹操"), storyline key ("qintongyi", "chuhan", "chibi"), or comma-separated figures (e.g. "caocao,liubei,sunquan", "kongzi,laozi") in Chinese, English, or Pinyin.',
         },
         includeSources: {
           type: 'boolean',
@@ -143,8 +144,8 @@ const MCP_TOOLS = [
         },
         lang: {
           type: 'string',
-          enum: ['zh', 'zh-tw', 'en'],
-          description: 'Response and deep-link UI language (default: "zh").',
+          enum: ['zh'],
+          description: 'Only zh (Simplified Chinese) is supported on this branch.',
         },
       },
       required: ['person'],
@@ -153,14 +154,14 @@ const MCP_TOOLS = [
   {
     name: 'search_atlas',
     description:
-      'Search the Jiangshan Historical Atlas across 1,700+ ancient cities, 200+ poetic/battlefield gazetteer sites, 890+ landmark events, 20 strategic mountain passes, 190+ historical figures, 8 event storylines, 2 relics, 120+ regional polities, 350+ imperial eras, and 570+ chronological milestones.',
+      'Search the Grade 7 Volume 1 atlas across prehistoric sites, Xia-Shang-Zhou and Spring-Autumn cities/states, Qin-Han-WeiJin-NorthSouth dynasties places, storylines (秦灭六国/楚汉之争/赤壁之战), figures and milestones (Chinese only).',
     inputSchema: {
       type: 'object',
       properties: {
         query: {
           type: 'string',
           description:
-            'Search keyword in Chinese, English, or Pinyin (e.g. "长安", "安史之乱", "赤壁", "贞观", "苏轼").',
+            'Search keyword in Chinese, English, or Pinyin (e.g. "元谋人", "二里头", "牧野", "商鞅", "孔子", "张骞", "赤壁").',
         },
         limit: {
           type: 'integer',

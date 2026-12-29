@@ -2077,9 +2077,6 @@
       };
       if (fGroup === 'silk_land') {
         addPersonShortcut('zhangqian', '张骞凿空西域', 'Zhang Qian');
-        addPersonShortcut('xuanzang', '玄奘西行求法', 'Xuanzang');
-      } else if (fGroup === 'silk_sea' && this.year >= 1405 && this.year <= 1433) {
-        addPersonShortcut('zhenghe', '郑和', 'Zheng He');
       }
       const clearBtn = document.createElement('button');
       clearBtn.type = 'button';

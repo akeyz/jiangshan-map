@@ -279,7 +279,7 @@
         this._resolvePlaceCache = new Map();
         this._resolvePlaceCacheSnapRef = this.snapshots;
       }
-      const snapFull = this.snapshots && this.snapshots.s_prc ? 1 : 0;
+      const snapFull = typeof window !== 'undefined' && window.ATLAS_FULL_SNAPSHOTS_LOADED ? 1 : 0;
       const snapTargetReady = this.snapshots && this.snapshots[targetSnapKey] ? 1 : 0;
       const snapCount = this.snapshots ? Object.keys(this.snapshots).length : 0;
       const hasLore = this._isLoreDetailLoaded() ? 1 : 0;

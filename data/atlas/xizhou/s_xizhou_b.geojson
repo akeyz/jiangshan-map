@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "license": "Approximate historical boundaries for illustration, not surveyed borders. When reusing, credit Jiangshan Atlas (https://github.com/DeanChensj/jiangshan-map) and the sources in data/atlas/README.md. Prefecture-level (郡/州/府) boundaries derive from CHGIS V6 and the Hartwell China Historical GIS: academic, non-commercial use only; do not redistribute; not licensed under GPL-3.0.",
+  "snapshot": {
+    "caption": "西周晚期（前841国人暴动后—前771犬戎灭周）",
+    "note": "前841年国人暴动后周厉王出奔、共和行政，王室威信衰落；前771年犬戎攻破镐京杀幽王，西周灭亡。封国色块沿用主要封国相对位置示意，非逐年实测边界。",
+    "polities": [
+      "s_xizhou_a/周",
+      "s_xizhou_a/齐",
+      "s_xizhou_a/鲁",
+      "s_xizhou_a/燕",
+      "s_xizhou_a/晋",
+      "s_xizhou_a/卫",
+      "s_xizhou_a/宋",
+      "s_xizhou_a/陈",
+      "s_xizhou_a/蔡",
+      "s_xizhou_a/曹"
+    ],
+    "prefectures": [],
+    "regions": []
+  },
+  "features": []
+}

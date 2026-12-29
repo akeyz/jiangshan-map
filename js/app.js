@@ -356,9 +356,7 @@
       this.provinces = window.PROVINCE_OUTLINES || [];
       this.corridors = window.CORRIDOR_DATA || [];
       this.snapshots = window.ATLAS_SNAPSHOTS || {};
-      this._fullSnapshotsLoaded = Boolean(
-        window.ATLAS_FULL_SNAPSHOTS_LOADED || (this.snapshots && this.snapshots.s_prc)
-      );
+      this._fullSnapshotsLoaded = Boolean(window.ATLAS_FULL_SNAPSHOTS_LOADED);
       this._fullSnapshotsPromise = null;
       this._enLocalePromise = null;
       this._loreDetailLoaded = Boolean(
@@ -393,11 +391,8 @@
       if (this.embed) this._applyEmbedYearRange();
       this._initTimelineBands();
 
-      this.defaultLocale = this._detectDefaultLocale();
-      this.locale =
-        this._parseLangParam(new URLSearchParams(location.search).get('lang')) ||
-        this._readStoredLocale() ||
-        this.defaultLocale;
+      this.defaultLocale = 'zh';
+      this.locale = 'zh';
       this.year = this.dynasties[0].focusYear;
       this.dynastyIdx = 0;
       this.activeSnapKey = null;
@@ -709,10 +704,7 @@
 
     _ensureFullSnapshots() {
       if (this._fullSnapshotsLoaded) return Promise.resolve(this.snapshots);
-      if (
-        window.ATLAS_FULL_SNAPSHOTS_LOADED ||
-        (window.ATLAS_SNAPSHOTS && window.ATLAS_SNAPSHOTS.s_prc)
-      ) {
+      if (window.ATLAS_FULL_SNAPSHOTS_LOADED) {
         this.snapshots = window.ATLAS_SNAPSHOTS;
         this._hydrateSnapshots();
         this._fullSnapshotsLoaded = true;
@@ -723,9 +715,7 @@
           this._lazyAssetUrl('js/atlas_snapshots.js', 'vSnapshots')
         ).then(() => {
           const loaded = Boolean(
-            typeof window !== 'undefined' &&
-              (window.ATLAS_FULL_SNAPSHOTS_LOADED ||
-                (window.ATLAS_SNAPSHOTS && window.ATLAS_SNAPSHOTS.s_prc))
+            typeof window !== 'undefined' && window.ATLAS_FULL_SNAPSHOTS_LOADED
           );
           if (!loaded) {
             this._fullSnapshotsPromise = null;
@@ -778,11 +768,7 @@
               (window.ATLAS_FULL_SNAPSHOTS_LOADED ||
                 (expectedSnapKey
                   ? snaps[expectedSnapKey]
-                  : Object.keys(snaps).some(
-                      (k) =>
-                        k.startsWith(prefix) &&
-                        (dynastyKey !== 'zhanguo' || k !== 's_zhanguo_a')
-                    )))
+                  : Object.keys(snaps).some((k) => k.startsWith(prefix))))
           );
           if (!loaded) {
             delete this._dynastyChunkPromises[dynastyKey];
@@ -1889,8 +1875,57 @@
       return this._zh(c.summary);
     }
 
+    _nearestSiteAnchorYear(dynasty, lng, lat) {
+      if (!dynasty || !Array.isArray(dynasty.milestones) || !Array.isArray(dynasty.milestones[0]?.coord)) return null;
+      let bestY = null;
+      let bestKm = 45;
+      for (const m of dynasty.milestones) {
+        if (!Array.isArray(m.coord)) continue;
+        const dx = (m.coord[0] - lng) * 92;
+        const dy = (m.coord[1] - lat) * 111;
+        const km = Math.hypot(dx, dy);
+        if (km < bestKm) {
+          bestKm = km;
+          bestY = m.year;
+        }
+      }
+      return bestY;
+    }
+
+    _nearestLabelEntry(map, y) {
+      if (!map || typeof map !== 'object') return null;
+      let bestKey = null;
+      let bestDist = Infinity;
+      for (const k of Object.keys(map)) {
+        const ak = Number(k);
+        if (!Number.isFinite(ak)) continue;
+        const dist = Math.abs(ak - y);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestKey = k;
+        }
+      }
+      return bestKey !== null ? [bestKey, map[bestKey]] : null;
+    }
+
+    _dynastyForYear(y) {
+      const n = Math.round(y);
+      if (Array.isArray(this.dynasties) && this.dynasties.length) {
+        return this.dynasties[this._findDynastyIndex(n)] || null;
+      }
+      return null;
+    }
+
     formatYear(y, compact = false) {
       const n = Math.round(y);
+      const dyn = this._dynastyForYear(n);
+      if (dyn && dyn.yearLabels) {
+        const entry = this._nearestLabelEntry(dyn.yearLabels, n);
+        if (entry) {
+          if (!compact || !(dyn.yearLabelsCompact || {})[entry[0]]) return entry[1];
+          return dyn.yearLabelsCompact[entry[0]];
+        }
+      }
       if (this.locale === 'en') {
         if (n <= 0) return `${-n || 1} BCE`;
         return compact ? `${n}` : `${n} CE`;
@@ -1899,7 +1934,18 @@
       return compact ? `${n}` : `公元 ${n} 年`;
     }
 
+    milestoneYearText(m, compact = false) {
+      if (!m) return '';
+      if (m.yearLabel) return m.yearLabel;
+      const base = this.formatYear(m.year, compact);
+      if (m.yearApprox && !/^约|^c\. /i.test(base)) {
+        return this.locale === 'en' ? `c. ${base}` : `约${base}`;
+      }
+      return base;
+    }
+
     formatSpan(d) {
+      if (d && d.spanLabel) return this._zh(d.spanLabel);
       if (d && d.key === 'prc') {
         return `${this.formatYear(d.fromYear, true)} —`;
       }
@@ -2086,6 +2132,19 @@
      */
     formatEraLabel(y, dynasty, coord = null, regime = null) {
       const yr = Math.round(y);
+      if (dynasty && (dynasty.eraTags || dynasty.staticEraLabel)) {
+        if (dynasty.staticEraLabel) {
+          return this.locale === 'en'
+            ? dynasty.staticEraLabelEn || this.dynastyName(dynasty)
+            : this._zh(dynasty.staticEraLabel);
+        }
+        const entry = this._nearestLabelEntry(dynasty.eraTags, yr);
+        if (entry) {
+          return this.locale === 'en'
+            ? (dynasty.eraTagsEn && dynasty.eraTagsEn[entry[0]]) || this.dynastyName(dynasty)
+            : this._zh(entry[1]);
+        }
+      }
       const regional = coord || regime ? this._resolveRegionalEraSpan(yr, dynasty, coord, regime) : null;
       if (this.locale === 'en') {
         let dynName = dynasty ? this.dynastyName(dynasty) : '';
@@ -2104,6 +2163,7 @@
         return dynasty ? this.dynastyName(dynasty) : this._zh('现代');
       }
       const match = regional || this._resolveEraSpan(yr, dynasty);
+      if (!match) return dynasty ? this.dynastyName(dynasty) : '';
       const [startY, , baseNum = 1] = match;
       const num = yr - startY + baseNum;
       return this._zh(this._formatSpanEraZh(match, num));
@@ -2111,12 +2171,7 @@
 
     // ?lang= value -> 'en' | 'zh-tw' | 'zh', or null when absent/unknown.
     _parseLangParam(raw) {
-      const v = String(raw || '').trim().toLowerCase();
-      if (!v) return null;
-      if (v === 'en' || /^en[-_]/.test(v)) return 'en';
-      if (/^(zh-tw|zh_tw|tw|hk|zh-hk|zh_hk|zh-mo|zh_mo|zh-hant|zh_hant|hant)$/.test(v)) return 'zh-tw';
-      if (/^(zh|zh-cn|zh_cn|cn|zh-sg|zh_sg|zh-hans|zh_hans|hans)$/.test(v)) return 'zh';
-      return null;
+      return 'zh';
     }
 
     // Locale used when the URL carries no ?lang=: follow the browser, so a non-Chinese system lands
@@ -2467,7 +2522,7 @@
       this._syncDocumentSeoMeta();
       this._syncSeoDirectoryLocale();
 
-      this._id('txt-seal').textContent = this.uiStr('brand_seal', '江山时序');
+      this._id('txt-seal').textContent = '七上舆图';
       const homeLink = this._id('act-home');
       if (homeLink) {
         // Home = a clean URL in the current language; this is the "reset" entry point.
@@ -2481,7 +2536,7 @@
                 : './';
         homeLink.title = this.locale === 'en' ? 'Back to home' : this._zh('回到首页');
       }
-      this._id('txt-subtitle').textContent = this.uiStr('brand_sub', '中国历史地图 · 战国 → 今');
+      this._id('txt-subtitle').textContent = '初中历史七年级上册 · 史前至南北朝';
       const lblLayersBtn = this._id('lbl-layers-btn');
       if (lblLayersBtn) {
         lblLayersBtn.textContent = this.uiStr('btn_layers', '图层');
@@ -5493,7 +5548,7 @@
         this._syncMobileChroniclePeek(null, null);
         return;
       }
-      const yrText = this.formatYear(m.year);
+      const yrText = this.milestoneYearText(m);
       const eraLabel = this._eventEraLabel(dynasty, m);
       this.activeMilestone.eraLabel = eraLabel;
       const headlineText = this.milestoneHeadline(dynasty, m);
@@ -6632,10 +6687,10 @@
       const cur = this.dynasties && this.dynasties[this.dynastyIdx];
       let pageTitle = isEn
         ? this.uiStr('title', 'Jiangshan Atlas · Interactive Historical Atlas of China (403 BCE – Present)')
-        : '江山时序 · 中国历史地图时间轴（战国至现代历代疆域、州郡政区与古今地名沿革）';
+        : '七上历史舆图 · 初中历史七年级上册复习地图（史前至南北朝）';
       let pageDesc = isEn
-        ? 'Explore 2,400+ years of Chinese history from the Warring States (403 BCE) to the present across 18 eras, 200+ multi-stage territory snapshots, 500+ milestones, 700+ city landmarks, 20 strategic passes, and 130+ person chronicles.'
-        : '交互式中国历史地图时间轴（公元前403年战国三家分晋至现代）：浏览18个朝代、200+幅多阶段历史疆域与州道政区快照、500+条编年大事、700+处城池地标、20座天下名关与百余位青史人物行迹。';
+        ? 'Interactive history map for Grade 7 Volume 1 (prehistory to Northern and Southern Dynasties).'
+        : '初中历史七年级上册复习地图（简体中文）：涵盖史前、夏商西周、春秋战国、秦汉、三国两晋南北朝，支持遗址点位、疆域示意、人物行迹、事件沙盘与七上小试。';
       let canonicalUrl = baseSiteUrl;
 
       if (this.challenge && this.challenge.variant === 'era' && !this.challenge.answered) {
@@ -6647,7 +6702,7 @@
         const paramKey = isStory ? 'event' : 'person';
         pageTitle = isEn
           ? `${pName} — ${isStory ? 'Event Storyline' : 'Historical Events'} Map · Jiangshan Atlas of China`
-          : `${pName}${isStory ? '历史大事件全脉络' : '生平纪事地图'} · 江山时序中国历史地图`;
+          : `${pName}${isStory ? '历史大事件全脉络' : '生平纪事地图'} · 七上历史舆图`;
         pageDesc = isEn
           ? `Interactive spatio-temporal chronicle of ${pName} across ${this.activePerson.events.length} historical sites in the Jiangshan Atlas of China.`
           : `${pName}${isStory ? '' : '生平'} ${this.activePerson.events.length} 处历史事件时空落点、历代疆域与古今地名对照。`;
@@ -6659,7 +6714,7 @@
         const dSum = this.dynastySummary(cur);
         pageTitle = isEn
           ? `${dName} (${dSpan}) Map · Jiangshan Historical Atlas of China`
-          : `${dName}历史地图（${dSpan}）疆域政区与古今地名 · 江山时序`;
+          : `${dName}历史地图（${dSpan}）疆域政区与古今地名 · 七上历史舆图`;
         pageDesc = isEn
           ? `${dName} (${dSpan}) historical territory, administrative divisions & cities. Capital: ${dSeat}. ${dSum}`
           : `${dName}（${dSpan}）历史疆域与州郡政区地图。都城：${dSeat}。${dSum}`;
@@ -6726,7 +6781,7 @@
             .join(', ');
           const events = (d.milestones || [])
             .slice(0, 6)
-            .map((m) => `${this.formatYear(m.year)}: ${this.milestoneHeadline(d, m)}`)
+            .map((m) => `${this.milestoneYearText(m)}: ${this.milestoneHeadline(d, m)}`)
             .join('; ');
           return `<li><a href="${baseSiteUrl}?year=${focusY}&amp;lang=en"><strong>${dName} Historical Map (${dSpan})</strong></a> — Capital: ${dSeat}. ${dSum}${cities ? ` Key cities: ${cities}.` : ''}${events ? ` Major events: ${events}.` : ''}</li>`;
         })
@@ -6806,9 +6861,9 @@
         const hydroShift = this._hydroCourseMask(targetY) !== this._hydroCourseMask(prevY);
         const isMapChange = snapShift || cityShift || corrShift || hydroShift || m.year === dynasty.toYear;
         const yrLabel =
-          this.locale === 'en'
-            ? this.formatYear(m.year)
-            : `${m.year <= 0 ? '前' + -m.year : m.year} 年`;
+          this.locale === 'en' || (dynasty && dynasty.yearLabels)
+            ? this.milestoneYearText(m)
+            : `${m.yearApprox ? '约' : ''}${m.year <= 0 ? '前' + -m.year : m.year} 年`;
         const badge = isMapChange
           ? `<span class="ev-map-tag" title="${this.locale === 'en' ? 'Map territory, city, or river course changes at this year' : '此节点触发版图、城池或河道水系变化'}">${SVG_ICONS.mapChange}</span>`
           : '';
@@ -7437,7 +7492,9 @@
       this.bandWeights = this.dynasties.map((d) =>
         clip
           ? Math.max(0, Math.min(clip[1], d.toYear) - Math.max(clip[0], d.fromYear))
-          : Math.max(d.toYear - d.fromYear, minSpan)
+          : d.bandSpan !== undefined
+            ? d.bandSpan
+            : Math.max(d.toYear - d.fromYear, minSpan)
       );
       this.totalBandWeight = this.bandWeights.reduce((acc, w) => acc + w, 0) || 1;
       this.bandOffsets = [];
@@ -7911,13 +7968,13 @@
         const tk = tickNodes[idx];
         if (tk) {
           const y = this._bandYearSpan(d)[0];
-          tk.textContent = y <= 0 ? (this.locale === 'en' ? `${-y} BCE` : `前${-y}`) : `${y}`;
+          tk.textContent = d.tickStartLabel || (y <= 0 ? (this.locale === 'en' ? `${-y} BCE` : `前${-y}`) : `${y}`);
         }
       });
       const endTick = this._id('tick-present');
       if (endTick) {
-        // A clipped embed timeline ends at its `to` year, not at the present day.
-        const end = this._bandClip ? this._bandClip[1] : null;
+        const lastD = this.dynasties[this.dynasties.length - 1];
+        const end = this._bandClip ? this._bandClip[1] : lastD && lastD.toYear < 2026 ? lastD.toYear : null;
         endTick.textContent =
           end === null
             ? this.uiStr('tick_now', '今')
@@ -8055,7 +8112,12 @@
       const track = this._id('scrubber-track');
       if (track) track.setAttribute('aria-valuenow', String(this.year));
       const inpYear = this._id('inp-year');
-      if (inpYear) inpYear.value = this.year === 0 ? 1 : this.year;
+      if (inpYear) {
+        const curD = this.dynasties[this.dynastyIdx];
+        inpYear.value = curD && curD.yearLabels ? this.formatYear(this.year) : String(this.year === 0 ? 1 : this.year);
+      }
+      const yrSuf = this._id('txt-year-suffix');
+      if (yrSuf) yrSuf.textContent = (this.dynasties[this.dynastyIdx] && this.dynasties[this.dynastyIdx].yearLabels) ? '' : this.uiStr('year_unit', '年');
       if (this.embed) this._syncEmbedBadge();
       if (this._lastActiveBandIdx !== this.dynastyIdx) {
         const bandsEl = this._id('dynasty-bands');
@@ -11844,13 +11906,15 @@
         if (this.challenge) return;
         const raw = String(e.target.value || '').trim();
         const parsed = raw === '' ? NaN : Number(raw);
+        const curD = this.dynasties[this.dynastyIdx];
         if (!Number.isFinite(parsed)) {
-          e.target.value = String(this.year);
+          e.target.value = curD && curD.yearLabels ? this.formatYear(this.year) : String(this.year);
           return;
         }
         this.stopAutoplay();
         this.jumpToYear(parsed);
-        e.target.value = String(this.year === 0 ? 1 : this.year);
+        const afterD = this.dynasties[this.dynastyIdx];
+        e.target.value = afterD && afterD.yearLabels ? this.formatYear(this.year) : String(this.year === 0 ? 1 : this.year);
       });
       const stepPrevBtn = this._id('act-step-prev');
       if (stepPrevBtn) {
@@ -12493,7 +12557,15 @@
               !milestoneEl ||
               (settlementEl.classList.contains('has-trace-hint') && milestoneAlreadyAnchored))
           ) {
-            this._openGenealogy(Number(settlementEl.dataset.lng), Number(settlementEl.dataset.lat));
+            {
+              const slng = Number(settlementEl.dataset.lng);
+              const slat = Number(settlementEl.dataset.lat);
+              if (cur && cur.yearLabels) {
+                const nearY = this._nearestSiteAnchorYear(cur, slng, slat);
+                if (nearY !== null && nearY !== this.year) this.jumpToYear(nearY, { revealScrubber: false });
+              }
+              this._openGenealogy(slng, slat);
+            }
             return;
           }
 

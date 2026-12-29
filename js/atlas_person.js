@@ -463,7 +463,9 @@
       const peerKeys = Array.isArray(opts && opts.peerKeys) ? opts.peerKeys : [];
       const canCacheSolo = !isMulti && !peerKeys.length && typeof profile === 'object';
       const snapRef = canCacheSolo ? this.snapshots : null;
-      const snapFull = Boolean(snapRef && snapRef.s_prc);
+      const snapFull = Boolean(
+        snapRef && typeof window !== 'undefined' && window.ATLAS_FULL_SNAPSHOTS_LOADED
+      );
       const hasEn = canCacheSolo ? this._hasEnDict() : false;
       const enRef = canCacheSolo ? this.enLocale : null;
       const loreLoaded = canCacheSolo ? this._isLoreDetailLoaded() : false;
@@ -604,6 +606,7 @@
             this.dynasties[0];
           raw.push({
             src: 'J',
+            eraZh: st.eraZh || '',
             year: st.year,
             month: st.month || 6 + sIdx * 0.01,
             coord: st.coord,
@@ -3111,9 +3114,11 @@
         li.dataset.evIdx = String(idx);
         if (idx === curIdx) activeLi = li;
 
-        const yrStr = isEn
-          ? this.formatYear(ev.year)
-          : `${ev.year <= 0 ? '前' + -ev.year : ev.year}年`;
+        const yrStr = !isEn && ev.eraZh
+          ? String(ev.eraZh).replace(/（.*?）|\(.*?\)/g, '').trim()
+          : isEn
+            ? this.formatYear(ev.year)
+            : `${ev.year <= 0 ? '前' + -ev.year : ev.year}年`;
         const rawSite = isEn ? ev.siteEn || this.trTerm(ev.siteZh) : ev.siteZh;
         const siteLabel = rawSite.replace(/\s*[（(][^）)]*[）)]\s*/g, '').trim() || rawSite;
         const mapBadge = ev.isMapChange
@@ -3352,9 +3357,11 @@
             ? `${next.participants.map((p) => escHtml(isEn ? p.personEn : p.personZh)).join('×')} · `
             : `${escHtml(isEn ? next.personEn : next.personZh)} · `
           : '';
-        const yr = isEn
-          ? ` · ${this.formatYear(next.year)}`
-          : ` · ${next.year <= 0 ? '前' + -next.year : next.year}年`;
+        const yr = !isEn && next.eraZh
+          ? ` · ${escHtml(String(next.eraZh).replace(/（.*?）|\(.*?\)/g, '').trim())}`
+          : isEn
+            ? ` · ${this.formatYear(next.year)}`
+            : ` · ${next.year <= 0 ? '前' + -next.year : next.year}年`;
         const lead = curIdx < 0 ? (isEn ? 'Start' : '出发') : isEn ? 'Next' : '下一站';
         nextLabel = `${lead} · ${whoPrefix}${site}${yr}`;
       } else {

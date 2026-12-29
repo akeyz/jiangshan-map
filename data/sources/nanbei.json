@@ -79,5 +79,6 @@
   "milestone:nanbei:574": [{ "w": "zztj", "loc": "卷171 陈纪五 太建六年五月", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷171" }],
   "milestone:nanbei:577": [{ "w": "zhoushu", "loc": "卷6 武帝纪下 建德六年正月壬辰帝至邺，癸巳平邺，甲午入邺城", "url": "https://zh.wikisource.org/wiki/周書/卷06" }, { "w": "beiqishu", "loc": "卷8 幼主纪 承光元年周师至紫陌桥，太上皇、幼主东走，禅位任城王湝", "url": "https://zh.wikisource.org/wiki/北齊書/卷8" }, { "w": "zztj", "loc": "卷173 陈纪七 太建九年 周主入邺，齐亡", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷173" }],
   "milestone:nanbei:578": [{ "w": "chenshu", "loc": "卷5 宣帝纪 太建十年二月甲子北讨众军败绩于吕梁，吴明彻为周军所获", "url": "https://zh.wikisource.org/wiki/陳書/卷5" }, { "w": "chenshu", "loc": "卷9 吴明彻传 九年进军北伐至吕梁，周遣王轨救之", "url": "https://zh.wikisource.org/wiki/陳書/卷9" }, { "w": "zhoushu", "loc": "卷6 武帝纪下 建德六年十一月癸酉陈将吴明彻侵吕梁，遣王轨讨之", "url": "https://zh.wikisource.org/wiki/周書/卷06" }, { "w": "zhoushu", "loc": "卷31 韦孝宽传 大象元年为行军元帅徇地淮南，拔寿阳，江北悉平", "url": "https://zh.wikisource.org/wiki/周書/卷31" }, { "w": "zztj", "loc": "卷173 陈纪七 太建十年 吕梁之败", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷173" }],
-  "milestone:nanbei:580": [{ "w": "zztj", "loc": "卷174 陈纪八 太建十二年五月、六月、八月", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷174" }]
+  "milestone:nanbei:580": [{ "w": "zztj", "loc": "卷174 陈纪八 太建十二年五月、六月、八月", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷174" }],
+  "milestone:nanbei:589": [{ "w": "zztj", "loc": "卷177 隋纪一 开皇九年 贺若弼济江 韩擒虎入建康 陈亡", "url": "https://zh.wikisource.org/wiki/資治通鑑/卷177" }, { "w": "suishu", "loc": "卷2 高祖帝纪下 开皇九年 陈国平", "url": "https://zh.wikisource.org/wiki/隋書/卷02" }]
 }

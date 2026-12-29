@@ -104,6 +104,11 @@
     _spokenYear(year) {
       const y = Number(year);
       if (!Number.isFinite(y)) return '';
+      const dyn = typeof this._dynastyForYear === 'function' ? this._dynastyForYear(y) : null;
+      if (dyn && dyn.yearLabels) {
+        const hit = this._nearestLabelEntry(dyn.yearLabels, y);
+        if (hit) return hit[1];
+      }
       if (this.locale === 'en') {
         return y < 0 ? `${Math.abs(y)} B C E` : `${y} C E`;
       }

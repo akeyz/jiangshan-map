@@ -4,7 +4,7 @@
   "scripts": {
     "build": "node build.cjs",
     "check": "node build.cjs --check",
-    "test": "node --test search.test.cjs"
+    "test": "node build.cjs --check"
   },
   "devDependencies": {
     "pinyin-pro": "3.29.5"

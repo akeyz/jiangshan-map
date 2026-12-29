@@ -168,15 +168,16 @@ function buildPlacesIndexPage({
   const totalPassesCount = (strategicPasses || []).length;
   const totalDirectoryCount = totalCitiesCount + totalPassesCount;
 
+  const nonEmptyRegions = regionSections.filter((sec) => sec.rows.length > 0);
   const tocItems = [
-    ...regionSections.map((sec) => ({ id: sec.id, label: sec.title })),
-    { id: 'sec-passes', label: '八、天下名关雄隘' },
+    ...nonEmptyRegions.map((sec) => ({ id: sec.id, label: sec.title })),
+    { id: 'sec-passes', label: '七上名关雄隘' },
   ];
-  const allTableIds = [...regionSections.map((sec) => sec.tableId), 'tbl-passes'];
+  const allTableIds = [...nonEmptyRegions.map((sec) => sec.tableId), 'tbl-passes'];
   const filterKey = allTableIds.join(',');
   const shellClass = hasTocSidebar(tocItems) ? 'page-shell has-toc' : 'page-shell';
 
-  const regionSectionsHtml = regionSections
+  const regionSectionsHtml = nonEmptyRegions
     .map(
       (sec) => `      <section id="${escHtml(sec.id)}" class="section-card">
         <h2>${escHtml(sec.title)}</h2>
@@ -194,7 +195,7 @@ ${renderCityTable(sec.tableId, sec.rows.join('\n'))}
     name: pageTitle,
     description: pageDesc,
     url: canonicalUrl,
-    inLanguage: ['zh-CN', 'en'],
+    inLanguage: 'zh-CN',
     isPartOf: {
       '@type': 'WebSite',
       name: '江山时序 · 中国历史地图',

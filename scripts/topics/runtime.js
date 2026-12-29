@@ -37,6 +37,7 @@ function fmtYearEn(y) {
 }
 
 function fmtDynSpanZh(d) {
+  if (d && d.spanLabel) return d.spanLabel;
   return d.key === 'prc'
     ? `${fmtYearShortZh(d.fromYear)}—`
     : `${fmtYearShortZh(d.fromYear)}—${fmtYearShortZh(d.toYear)}`;

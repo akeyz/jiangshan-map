@@ -34,7 +34,6 @@ function computeSitemapXml(
     { loc: `${BASE_URL}/topics/persons.html`, priority: '0.94' },
     { loc: `${BASE_URL}/topics/places.html`, priority: '0.94' },
     { loc: `${BASE_URL}/topics/about.html`, priority: '0.92' },
-    { loc: `${BASE_URL}/topics/about-en.html`, priority: '0.91' },
     ...storyMeta.map((s) => ({ loc: s.url, priority: '0.92' })),
     ...featuredMeta.map((f) => ({ loc: f.url, priority: '0.9' })),
     ...dynMeta.map((d) => ({ loc: d.url, priority: '0.9' })),
@@ -179,7 +178,7 @@ function computeIndexHtml(
         .map((m) => `${fmtYearShortZh(m.year)}年${m.headline}`)
         .join('；');
       const focusYr = d.focusYear !== undefined ? d.focusYear : d.fromYear;
-      return `          <li><a href="${BASE_URL}/?year=${focusYr}"><strong>${escHtml(d.title)}历史地图（${escHtml(fmtDynSpanZh(d))} · ${escHtml(enName)}）</strong></a> — 都城：${escHtml(d.seat)}。代表事件：${escHtml(sampleEvs)}。</li>`;
+      return `          <li><a href="./?year=${focusYr}"><strong>${escHtml(d.title)}历史地图（${escHtml(fmtDynSpanZh(d))}）</strong></a> — 都城：${escHtml(d.seat)}。代表事件：${escHtml(sampleEvs)}。</li>`;
     })
     .join('\n');
   html = html.replace(
@@ -192,7 +191,7 @@ function computeIndexHtml(
       const stopsChain = (j.stops || [])
         .map((s) => `${s.ancientZh}（今${s.modernZh}）`)
         .join(' → ');
-      return `          <li><a href="${BASE_URL}/?person=${escHtml(j.key)}"><strong>${escHtml(j.titleZh)}（${escHtml(j.titleEn)} · ${escHtml(j.spanZh)}）</strong></a> — ${escHtml(stopsChain)}。</li>`;
+      return `          <li><a href="./?person=${escHtml(j.key)}"><strong>${escHtml(j.titleZh)}（${escHtml(j.spanZh)}）</strong></a> — ${escHtml(stopsChain)}。</li>`;
     })
     .join('\n');
   html = html.replace(
@@ -210,11 +209,10 @@ function computeIndexHtml(
     personMeta.length +
     placeMeta.length;
   const allItems = [
-    `          <li><a href="${BASE_URL}/topics/index.html"><strong>江山时序专题图志总览（${totalCount}篇静态历史地理百科目录）</strong></a></li>`,
-    `          <li><a href="${BASE_URL}/topics/persons.html"><strong>江山时序历代人物志与国器流转总录（${personMeta.length}篇独立人物图志）</strong></a></li>`,
-    `          <li><a href="${BASE_URL}/topics/places.html"><strong>江山时序历代地区志与雄关总录（${placeMeta.length}篇核心名城沿革图志）</strong></a></li>`,
-    `          <li><a href="${BASE_URL}/topics/about.html"><strong>关于江山时序 · 交互玩法指南、快捷操作、数据来源与授权声明</strong></a></li>`,
-    `          <li><a href="${BASE_URL}/topics/about-en.html"><strong>About Jiangshan Atlas · Interactive Guide, Controls &amp; Data Notices</strong></a></li>`,
+    `          <li><a href="./topics/index.html"><strong>历史专题图志总览（${totalCount}篇专题目录）</strong></a></li>`,
+    `          <li><a href="./topics/persons.html"><strong>历代人物志总录（${personMeta.length}篇人物图志）</strong></a></li>`,
+    `          <li><a href="./topics/places.html"><strong>历代地区志与雄关总录（${placeMeta.length}篇地区图志）</strong></a></li>`,
+    `          <li><a href="./topics/about.html"><strong>关于本图 · 玩法指南、数据来源与授权声明</strong></a></li>`,
   ].join('\n');
 
   const sectionFive = `      <section id="seo-static-topics-section">

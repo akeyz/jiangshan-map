@@ -267,44 +267,38 @@
         HistoricalAtlasController.PERSON_PROFILES.map((p) => [p.key, p])
       );
       const showcaseSpecs = [
-        'sushi',
-        ['libai', 'dufu'],
-        'anshi',
-        'liuyu',
-        'zhugeliang',
-        ['libai', 'dufu', 'gaoshi'],
-        'changzheng',
-        'lishimin',
-        'huoqubing',
-        'qingming',
-        ['caocao', 'liubei', 'sunquan'],
-        'qintongyi',
-        'qinshihuang',
-        'libai',
-        ['yanghu', 'duyu'],
-        'jingkang',
-        'yuxi',
-        'yuefei',
-        'caocao',
-        ['zhugeliang', 'simayi'],
-        'chuhan',
-        'liubang',
-        'xinqiji',
-        ['zuti', 'liukun'],
-        'genghiskhan',
-        'xuanzang',
-        'zhuyuanzhang',
-        'wangyangming',
-        'zhangjuzheng',
-        'kangxi',
-        'taiping',
-        'jingnan',
-        'chibi',
-        'maozedong',
-        'zhangqian',
-        'dufu',
-        'xuxiake',
-      ];
+        "kongzi",
+        "laozi",
+        "hanfei",
+        "sunwu",
+        "shangyang",
+        "qintongyi",
+        "qinshihuang",
+        "zhangqian",
+        "huoqubing",
+        [
+                "caocao",
+                "liubei",
+                "sunquan"
+        ],
+        "caocao",
+        "chuhan",
+        "liubang",
+        [
+                "zhugeliang",
+                "simayi"
+        ],
+        "chibi",
+        "hanwudi",
+        "liuxiu",
+        "wangmang",
+        "xiaowendi",
+        [
+                "zhugeliang"
+        ],
+        "zhugeliang",
+        "xiangyu"
+];
       const listedKeys = new Set(showcaseSpecs.filter((s) => typeof s === 'string'));
       for (const p of HistoricalAtlasController.PERSON_PROFILES) {
         if (p.isStory && !listedKeys.has(p.key)) {
@@ -502,7 +496,7 @@
         dynasty: this.dynasties[2] || this.dynasties[0],
         year: null,
         titleZh: '舆图寻址 · 古地名小试',
-        subZh: '盲图标点历代名城与雄关 · 5题计分',
+        subZh: '盲图标点七上名城与雄关 · 5题计分',
         titleEn: 'Map Pinpoint · Ancient Place Quiz',
         subEn: 'Pinpoint 5 ancient cities & strategic passes on the map',
         keywords: '舆图寻址 古地名小试 挑战 猜地名 雅集 quiz pinpoint challenge game'.toLowerCase(),
@@ -513,7 +507,7 @@
         dynasty: this.dynasties[9] || this.dynasties[0],
         year: null,
         titleZh: '看图断代 · 舆图断年小试',
-        subZh: '观疆域分合与无字城点定年份 · 5题计分',
+        subZh: '观七上疆域分合定年份（夏商至南北朝） · 5题计分',
         titleEn: 'Era Guess · Historical Map Timeline Quiz',
         subEn: 'Inspect a blind historical map and pinpoint its year across 5 rounds',
         keywords: '看图断代 舆图断年 猜年份 猜朝代 断代 挑战 雅集 era year quiz timeline game'.toLowerCase(),
@@ -598,6 +592,10 @@
         for (const s of d.settlements || []) {
           let yr = s.appear !== undefined ? Math.max(d.fromYear, s.appear) : d.focusYear;
           if (s.vanish !== undefined && yr >= s.vanish) yr = Math.max(d.fromYear, s.vanish - 1);
+          if (d.yearLabels && Array.isArray(s.coord) && typeof this._nearestSiteAnchorYear === 'function') {
+            const anchorY = this._nearestSiteAnchorYear(d, s.coord[0], s.coord[1]);
+            if (anchorY !== null) yr = anchorY;
+          }
           const rawAncEn = this._enDict(s.ancient);
           const ancEn = isModernDyn ? this._enModernCity(s.ancient) : rawAncEn;
           const modEn = this._enModernCity(s.modern || '');
@@ -675,11 +673,11 @@
       const silkCorridorItems = [
         {
           corridorGroup: 'silk_land',
-          span: [-121, 1400],
-          year: 742,
-          dynasty: findCorrDyn('tang'),
-          spanTagZh: '汉—明',
-          spanTagEn: 'Han–Ming',
+          span: [-121, 589],
+          year: -60,
+          dynasty: findCorrDyn('xihan'),
+          spanTagZh: '汉代开辟',
+          spanTagEn: 'Opened in Han',
           titleZh: '陆上丝绸之路',
           titleEn: 'Land Silk Road',
           subZh: '长安 · 河西走廊 · 西域南北道（高亮路线与沿线节点）',
@@ -692,27 +690,6 @@
             'silk road',
             'land silk road',
             'hexi corridor',
-          ],
-        },
-        {
-          corridorGroup: 'silk_sea',
-          span: [618, 1433],
-          year: 1411,
-          dynasty: findCorrDyn('ming'),
-          spanTagZh: '唐—明',
-          spanTagEn: 'Tang–Ming',
-          titleZh: '海上丝绸之路',
-          titleEn: 'Maritime Silk Road',
-          subZh: '泉州 · 广州 · 占城 · 马六甲（高亮路线与港口节点）',
-          subEn: 'Quanzhou · Guangzhou · Champa · Malacca',
-          aliases: [
-            '海上丝路',
-            '海丝',
-            '海上丝绸之路',
-            '郑和航线',
-            '郑和下西洋航线',
-            'maritime silk road',
-            'sea silk road',
           ],
         },
       ];
@@ -790,11 +767,11 @@
             milestone: m,
             coord: m.coord,
             titleZh: m.headline,
-            subZh: `${m.year <= 0 ? '前' + -m.year : m.year}年${m.site ? ' · ' + m.site : ''}`,
+            subZh: `${m.yearLabel || (m.yearApprox ? '约' : '') + (m.year <= 0 ? '前' + -m.year : m.year) + '年'}${m.site ? ' · ' + m.site : ''}`,
             titleEn: enHead,
             subEn: `${yrEn}${siteEn ? ' · ' + siteEn : ''}`,
             pinyinKeys: [...(eventPinyin.milestones?.[d.key]?.[eventIdx] || [])],
-            keywords: `${m.headline} ${m.site || ''} ${enHead} ${siteEn} ${m.year}`.toLowerCase(),
+            keywords: `${m.headline} ${m.yearLabel || ''} ${m.site || ''} ${enHead} ${siteEn} ${m.year}`.toLowerCase(),
           };
           pushEventEntry(evEntry);
         }
@@ -812,6 +789,7 @@
         const landmark = {
           milestone: {
             year: lm.year,
+            yearLabel: lm.yearLabel,
             headline: lm.zh,
             headlineEn: lm.en,
             site: lm.site,
@@ -819,7 +797,7 @@
             coord: lm.coord,
           },
           titleZh: lm.zh,
-          subZh: `${lm.year <= 0 ? '前' + -lm.year : lm.year}年${lm.site ? ' · ' + lm.site : ''}`,
+          subZh: `${lm.yearLabel || (lm.yearApprox ? '约' : '') + (lm.year <= 0 ? '前' + -lm.year : lm.year) + '年'}${lm.site ? ' · ' + lm.site : ''}`,
           titleEn: lm.en || lm.zh,
           subEn: `${yrEn}${lm.siteEn ? ' · ' + lm.siteEn : ''}`,
           pinyinKeys: eventPinyin.landmarks?.[eventIdx] || [],

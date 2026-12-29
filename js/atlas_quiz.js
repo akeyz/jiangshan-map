@@ -488,7 +488,12 @@
         this._challengeBaseTiersLocale = this.locale;
         this._challengeBaseTiersLoreLoaded = loreLoaded;
       }
-      const tiers = this._challengeBaseTiers.map((arr) => arr.slice());
+      const curDynForScope = preferCurrentDynasty ? this.dynasties[this.dynastyIdx] : null;
+      let tiers = this._challengeBaseTiers.map((arr) => arr.slice());
+      if (curDynForScope) {
+        const scoped = tiers.map((arr) => arr.filter((c) => c.dynasty.key === curDynForScope.key));
+        if (scoped.flat().length) tiers = scoped;
+      }
       const chosen = [];
       const seen = new Set();
       const tryAdd = (pick, ignoreExclude = false) => {
@@ -533,7 +538,14 @@
           }
         }
       });
-      return chosen;
+      if (chosen.length < 5) {
+        const fallback = this._challengeBaseTiers.flat().slice();
+        while (chosen.length < 5 && fallback.length) {
+          const pick = fallback.splice(Math.floor(rand() * fallback.length), 1)[0];
+          tryAdd(pick, false);
+        }
+      }
+      return chosen.slice(0, 5);
     }
 
     _buildDailyLocateDeck(dateKey) {
@@ -629,7 +641,7 @@
       }
       const metaNode = this._id('txt-quiz-daily-meta');
       if (metaNode) {
-        metaNode.textContent = isEn ? 'Same 5 Qs' : this._zh('全网同 5 题');
+        metaNode.textContent = isEn ? 'Grade 7A scope' : this._zh('七上范围 5 题');
       }
       for (const [subId, badgeId, variant, enBase, zhBase] of [
         ['sub-quiz-locate', 'badge-quiz-locate', 'locate', 'Locate ancient cities', '点图辨古地名'],
